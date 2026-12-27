@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: aihire-studio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URL
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DB_NAME
+        value: aihire_db
+      - key: DAILY_PROVIDER_CAP
+        value: "30"

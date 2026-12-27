@@ -1,0 +1,29 @@
+name: aihire-classic
+services:
+  mongo:
+    image: mongo:7.0
+    volumes:
+      - data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+  app:
+    build: .
+    volumes:
+      - ./ml/active:/app/ml/active:ro
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      MONGODB_URL: mongodb://mongo:27017
+      COOKIE_SECURE: "false"
+      TEST_MONGODB_URL: mongodb://mongo:27017
+      PORT: "8000"
+volumes:
+  data:

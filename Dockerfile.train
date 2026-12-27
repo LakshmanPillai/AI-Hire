@@ -1,0 +1,9 @@
+FROM python:3.12-slim-bookworm
+WORKDIR /work
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 libportaudio2 libx11-6 libxext6 libxrender1 && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir mediapipe==0.10.32 av==19.1.0 scikit-learn==1.9.0 numpy==2.5.5
+COPY ml/models/face_landmarker.task ml/models/
+COPY server/research.py server/
+COPY ml/train.py ml/
+ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+CMD ["python","-u","-m","ml.train"]

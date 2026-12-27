@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@media (max-width: 1199px) {
+  .interview-shell { height:auto; min-height:0; padding:0 }
+  .interview-shell > div:nth-child(2) { display:grid; grid-template-columns:minmax(0,1fr); overflow:visible }
+  .interview-shell > div:nth-child(2) > div { width:100%; min-width:0; padding:8px }
+  .interview-shell > div:nth-child(2) > div:first-child { min-height:690px; height:85vh }
+  .interview-shell > div:nth-child(2) > div:last-child:not(:first-child) { height:520px }
+  .interview-shell .mt-auto .justify-between { flex-wrap:wrap }
+}

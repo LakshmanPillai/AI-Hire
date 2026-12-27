@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+*.log
+.git
+ml/dataset/
+
+ml/active/
+
+results/

@@ -1,0 +1,9 @@
+FROM python:3.12-slim-bookworm
+WORKDIR /work
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+COPY requirements-compare.txt .
+RUN pip install --no-cache-dir -r requirements-compare.txt
+COPY server/research.py server/
+COPY ml/train.py ml/compare.py ml/charts.py ml/
+ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg
+CMD ["python","-u","-m","ml.compare"]
